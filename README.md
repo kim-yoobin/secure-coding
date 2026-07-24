@@ -51,7 +51,7 @@ Flask + Flask-SocketIO + SQLite 로 구현했으며, 모든 기능에 시큐어 
 ### 2.2 설치
 
 ```bash
-git clone https://github.com/<YOUR_ID>/secure-coding.git
+git clone https://github.com/kim-yoobin/secure-coding.git
 cd secure-coding
 
 # miniconda 사용 시
