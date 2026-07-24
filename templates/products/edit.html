@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}상품 수정{% endblock %}
+{% block content %}
+<h1>상품 수정</h1>
+<form class="form" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>상품명<input type="text" name="title" required minlength="2" maxlength="80" value="{{ product.title }}"></label>
+  <label>가격(원)<input type="number" name="price" required min="0" max="100000000" step="1" value="{{ product.price }}"></label>
+  <label>상품 설명<textarea name="description" rows="6" maxlength="2000">{{ product.description }}</textarea></label>
+  <label>판매 상태
+    <select name="status">
+      <option value="active" {% if product.status=='active' %}selected{% endif %}>판매중</option>
+      <option value="sold" {% if product.status=='sold' %}selected{% endif %}>판매완료</option>
+    </select>
+  </label>
+  <label>사진 교체<input type="file" name="image" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+  <button type="submit">저장</button>
+</form>
+{% endblock %}

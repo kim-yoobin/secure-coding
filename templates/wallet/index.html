@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}지갑{% endblock %}
+{% block content %}
+<h1>지갑</h1>
+<p>현재 잔액: <strong class="price big">{{ me.balance|won }}</strong></p>
+
+<h2>송금</h2>
+<form class="form" method="post" action="{{ url_for('wallet.transfer') }}" autocomplete="off">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="request_key" value="{{ request_key }}">
+  <label>받는 사람 아이디<input type="text" name="to_username" required maxlength="20"></label>
+  <label>금액(원)<input type="number" name="amount" required min="1" max="1000000" step="1"></label>
+  <label>메모<input type="text" name="memo" maxlength="100"></label>
+  <label>비밀번호 확인<input type="password" name="password" required maxlength="128"></label>
+  <button type="submit">송금</button>
+</form>
+
+<h2>거래 내역</h2>
+<table class="table">
+  <thead><tr><th>일시</th><th>구분</th><th>상대</th><th>금액</th><th>메모</th></tr></thead>
+  <tbody>
+  {% for t in history %}
+    <tr>
+      <td>{{ t.created_at[:16].replace('T',' ') }}</td>
+      {% if t.sender_id == me.id %}
+        <td class="out">보냄</td><td>{{ t.receiver_name }}</td>
+      {% else %}
+        <td class="in">받음</td><td>{{ t.sender_name }}</td>
+      {% endif %}
+      <td>{{ t.amount|won }}</td>
+      <td>{{ t.memo }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5" class="empty">거래 내역이 없습니다.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

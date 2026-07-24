@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.env
+market.db
+market.db-wal
+market.db-shm
+uploads/*
+!uploads/.gitkeep
+.venv/
+.pytest_cache/

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}관리자{% endblock %}
+{% block content %}
+<h1>관리자 대시보드</h1>
+<ul class="stats">
+  <li>전체 사용자 <strong>{{ stats.users }}</strong></li>
+  <li>전체 상품 <strong>{{ stats.products }}</strong></li>
+  <li>미처리 신고 <strong>{{ stats.reports }}</strong></li>
+  <li>누적 송금 <strong>{{ stats.transfers }}</strong></li>
+</ul>
+<nav class="actions">
+  <a class="btn" href="{{ url_for('admin.users') }}">사용자 관리</a>
+  <a class="btn" href="{{ url_for('admin.products') }}">상품 관리</a>
+  <a class="btn" href="{{ url_for('admin.reports') }}">신고 관리</a>
+</nav>
+
+<h2>최근 감사 로그</h2>
+<table class="table">
+  <thead><tr><th>시각</th><th>동작</th><th>대상</th><th>IP</th></tr></thead>
+  <tbody>
+  {% for r in recent %}
+    <tr><td>{{ r.created_at[:19].replace('T',' ') }}</td><td>{{ r.action }}</td>
+        <td class="mono">{{ (r.target or '')[:20] }}</td><td>{{ r.ip }}</td></tr>
+  {% else %}
+    <tr><td colspan="4" class="empty">로그가 없습니다.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

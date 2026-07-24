@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>상품 목록</h1>
+
+<form class="searchbar" method="get" action="{{ url_for('index') }}">
+  <input type="search" name="q" maxlength="60" placeholder="상품명 / 설명 검색" value="{{ keyword }}">
+  <select name="sort">
+    <option value="new" {% if sort=='new' %}selected{% endif %}>최신순</option>
+    <option value="cheap" {% if sort=='cheap' %}selected{% endif %}>낮은 가격순</option>
+    <option value="expensive" {% if sort=='expensive' %}selected{% endif %}>높은 가격순</option>
+  </select>
+  <button type="submit">검색</button>
+</form>
+
+{% if keyword %}<p class="muted">"{{ keyword }}" 검색 결과 {{ products|length }}건</p>{% endif %}
+
+<ul class="product-grid">
+  {% for p in products %}
+    <li class="card">
+      <a href="{{ url_for('products.detail', product_id=p.id) }}">
+        {% if p.image_name %}
+          <img src="{{ url_for('uploaded_file', name=p.image_name) }}" alt="{{ p.title }} 이미지">
+        {% else %}
+          <div class="noimage">이미지 없음</div>
+        {% endif %}
+        <strong class="title">{{ p.title }}</strong>
+      </a>
+      <span class="price">{{ p.price|won }}</span>
+      <span class="muted">판매자 {{ p.seller }}</span>
+    </li>
+  {% else %}
+    <li class="empty">등록된 상품이 없습니다.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

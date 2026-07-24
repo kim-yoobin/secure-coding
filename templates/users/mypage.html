@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}마이페이지{% endblock %}
+{% block content %}
+<h1>마이페이지</h1>
+<p>아이디: <strong>{{ me.username }}</strong> · 잔액: <strong>{{ me.balance|won }}</strong></p>
+
+<h2>소개글</h2>
+<form class="form" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <textarea name="bio" rows="4" maxlength="500">{{ me.bio }}</textarea>
+  <button type="submit">저장</button>
+</form>
+
+<h2>비밀번호 변경</h2>
+<form class="form" method="post" action="{{ url_for('users.change_password') }}" autocomplete="off">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>현재 비밀번호<input type="password" name="current_password" required maxlength="128"></label>
+  <label>새 비밀번호<input type="password" name="new_password" required minlength="10" maxlength="128"></label>
+  <label>새 비밀번호 확인<input type="password" name="new_password2" required minlength="10" maxlength="128"></label>
+  <button type="submit">변경</button>
+</form>
+
+<h2>내가 등록한 상품</h2>
+<table class="table">
+  <thead><tr><th>상품명</th><th>가격</th><th>상태</th><th>관리</th></tr></thead>
+  <tbody>
+  {% for p in products %}
+    <tr>
+      <td><a href="{{ url_for('products.detail', product_id=p.id) }}">{{ p.title }}</a></td>
+      <td>{{ p.price|won }}</td>
+      <td>{{ p.status }}</td>
+      <td>
+        <a href="{{ url_for('products.edit', product_id=p.id) }}">수정</a>
+        <form class="inline" method="post" action="{{ url_for('products.delete', product_id=p.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="linklike danger" type="submit">삭제</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4" class="empty">등록한 상품이 없습니다.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ peer.username }}님과의 대화{% endblock %}
+{% block content %}
+<h1>{{ peer.username }}님과의 1:1 채팅</h1>
+<div id="chat" class="chat" data-peer-id="{{ peer.id }}">
+  <ul id="messages" class="messages">
+    {% for m in history %}
+      <li><span class="who">{{ m.username }}</span><span class="msg">{{ m.content }}</span></li>
+    {% endfor %}
+  </ul>
+  <form id="chat-form" class="chat-form">
+    <input id="chat-input" type="text" maxlength="500" placeholder="메시지를 입력하세요" autocomplete="off">
+    <button type="submit">전송</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/socket.io.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}로그인{% endblock %}
+{% block content %}
+<h1>로그인</h1>
+<form class="form" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="next" value="{{ next|default('') }}">
+  <label>아이디
+    <input type="text" name="username" value="{{ username|default('') }}" required maxlength="20">
+  </label>
+  <label>비밀번호
+    <input type="password" name="password" required maxlength="128" autocomplete="current-password">
+  </label>
+  <button type="submit">로그인</button>
+</form>
+<p class="hint">비밀번호를 5회 틀리면 계정이 5분간 잠깁니다.</p>
+{% endblock %}

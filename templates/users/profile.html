@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ user.username }} 프로필{% endblock %}
+{% block content %}
+<h1>{{ user.username }}</h1>
+<p class="bio">{{ user.bio or "소개글이 없습니다." }}</p>
+
+{% if current_user and current_user.id != user.id %}
+<div class="actions">
+  <a class="btn" href="{{ url_for('chat.direct', peer_id=user.id) }}">1:1 채팅</a>
+  <a class="btn danger" href="{{ url_for('reports.new', target_type='user', target_id=user.id) }}">신고하기</a>
+</div>
+{% endif %}
+
+<h2>판매 중인 상품</h2>
+<ul class="product-grid">
+  {% for p in products %}
+    <li class="card">
+      <a href="{{ url_for('products.detail', product_id=p.id) }}">
+        <strong class="title">{{ p.title }}</strong>
+      </a>
+      <span class="price">{{ p.price|won }}</span>
+    </li>
+  {% else %}
+    <li class="empty">판매 중인 상품이 없습니다.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

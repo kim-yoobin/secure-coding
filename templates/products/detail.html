@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ product.title }}{% endblock %}
+{% block content %}
+<article class="detail">
+  {% if product.image_name %}
+    <img class="detail-image" src="{{ url_for('uploaded_file', name=product.image_name) }}" alt="{{ product.title }} 이미지">
+  {% endif %}
+  <h1>{{ product.title }}</h1>
+  <p class="price big">{{ product.price|won }}</p>
+  {% if product.status != 'active' %}<p class="badge">{{ product.status }}</p>{% endif %}
+  <p class="muted">판매자
+    <a href="{{ url_for('users.profile', user_id=product.seller_id) }}">{{ product.seller_name }}</a>
+    · 등록일 {{ product.created_at[:10] }}
+  </p>
+  <div class="description">{{ product.description }}</div>
+
+  <div class="actions">
+    {% if current_user %}
+      {% if is_owner or is_admin %}
+        <a class="btn" href="{{ url_for('products.edit', product_id=product.id) }}">수정</a>
+        <form class="inline" method="post" action="{{ url_for('products.delete', product_id=product.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn danger" type="submit">삭제</button>
+        </form>
+      {% else %}
+        <a class="btn" href="{{ url_for('chat.direct', peer_id=product.seller_id) }}">판매자와 채팅</a>
+        <a class="btn" href="{{ url_for('wallet.index') }}">송금하기</a>
+        <a class="btn danger" href="{{ url_for('reports.new', target_type='product', target_id=product.id) }}">상품 신고</a>
+      {% endif %}
+    {% else %}
+      <a class="btn" href="{{ url_for('auth.login') }}">로그인 후 이용할 수 있습니다</a>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

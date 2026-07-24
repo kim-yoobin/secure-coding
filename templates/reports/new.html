@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}신고하기{% endblock %}
+{% block content %}
+<h1>신고하기</h1>
+<p>대상: <strong>{{ target_name }}</strong> ({{ '사용자' if target_type == 'user' else '상품' }})</p>
+<form class="form" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="target_type" value="{{ target_type }}">
+  <input type="hidden" name="target_id" value="{{ target_id }}">
+  <label>신고 사유<textarea name="reason" rows="5" required minlength="5" maxlength="500"></textarea></label>
+  <p class="hint">동일 대상은 1회만 신고할 수 있으며, 신고 내역은 관리자에게 전달됩니다.</p>
+  <button class="danger" type="submit">신고 접수</button>
+</form>
+{% endblock %}

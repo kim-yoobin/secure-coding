@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}회원가입{% endblock %}
+{% block content %}
+<h1>회원가입</h1>
+<form class="form" method="post" autocomplete="off">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>아이디
+    <input type="text" name="username" value="{{ username|default('') }}" required
+           minlength="4" maxlength="20" pattern="[A-Za-z0-9_]{4,20}">
+  </label>
+  <p class="hint">영문/숫자/밑줄 4~20자</p>
+  <label>비밀번호
+    <input type="password" name="password" required minlength="10" maxlength="128"
+           autocomplete="new-password">
+  </label>
+  <p class="hint">10자 이상, 영문 대/소문자·숫자·특수문자 중 3종류 이상</p>
+  <label>비밀번호 확인
+    <input type="password" name="password2" required minlength="10" maxlength="128"
+           autocomplete="new-password">
+  </label>
+  <button type="submit">가입하기</button>
+</form>
+{% endblock %}

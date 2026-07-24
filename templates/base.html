@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>{% block title %}Tiny Second-hand Shopping Platform{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">TinyMarket</a>
+  <nav>
+    {% if current_user %}
+      <a href="{{ url_for('products.new') }}">상품 등록</a>
+      <a href="{{ url_for('users.user_list') }}">사용자</a>
+      <a href="{{ url_for('chat.global_chat') }}">전체 채팅</a>
+      <a href="{{ url_for('wallet.index') }}">지갑</a>
+      <a href="{{ url_for('users.mypage') }}">마이페이지</a>
+      {% if current_user.role == 'admin' %}<a class="admin" href="{{ url_for('admin.dashboard') }}">관리자</a>{% endif %}
+      <form class="inline" method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="linklike" type="submit">로그아웃</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}">로그인</a>
+      <a href="{{ url_for('auth.register') }}">회원가입</a>
+    {% endif %}
+  </nav>
+</header>
+
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul class="flashes">
+        {% for category, message in messages %}
+          <li class="flash flash-{{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <p>Tiny Second-hand Shopping Platform · WhiteHat School Secure Coding 과제</p>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>
